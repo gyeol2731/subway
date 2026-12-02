@@ -30,84 +30,6 @@
 
 ---
 
-## 📁 폴더 구성
-
-```
-📦 프로젝트 폴더
- ┣ 📜 subwayapp.py         # 메인 앱 코드
- ┣ 📜 requirements.txt     # 파이썬 라이브러리 목록
- ┣ 📜 packages.txt         # 한글 폰트 설치용 (Streamlit Cloud 배포 시)
- ┣ 📜 README.md            # 프로그램 설명서 (이 파일)
- ┗ 📂 .streamlit
-    ┗ 📜 secrets.toml      # 인증키 저장 (⚠️ GitHub에 올리지 않음)
-```
-
-**requirements.txt**
-```text
-streamlit
-pandas
-numpy
-matplotlib
-requests
-```
-
-**packages.txt**
-```text
-fonts-nanum
-```
-
----
-
-## 🔑 1. 인증키 발급받기
-
-1. [서울 열린데이터광장](https://data.seoul.go.kr)에 회원가입 후 로그인합니다.
-2. **"서울시 지하철 호선별 역별 승하차 인원 정보"**를 검색합니다.
-3. **인증키 신청** 메뉴에서 일반 인증키를 발급받습니다.
-
----
-
-## 💻 2. 내 컴퓨터에서 실행하기
-
-### ① 라이브러리 설치
-```bash
-pip install -r requirements.txt
-```
-
-### ② 인증키 넣기
-프로젝트 폴더 안에 `.streamlit` 폴더를 만들고, 그 안에 `secrets.toml` 파일을 만들어 아래처럼 씁니다.
-
-```toml
-seoulkey = "여기에_발급받은_인증키"
-```
-
-### ③ 한글 폰트 확인
-그래프 한글이 깨지지 않도록 컴퓨터에 **나눔고딕(NanumGothic)** 폰트가 설치되어 있어야 합니다.
-없다면 [네이버 나눔글꼴](https://hangeul.naver.com/font)에서 설치하세요.
-
-### ④ 앱 실행
-```bash
-streamlit run subwayapp.py
-```
-웹 브라우저가 자동으로 열리고 `http://localhost:8501` 에서 앱을 볼 수 있습니다.
-
----
-
-## ☁️ 3. Streamlit Cloud에 배포하기
-
-1. 이 프로젝트를 GitHub 저장소에 올립니다. (`secrets.toml`은 제외!)
-2. [Streamlit Community Cloud](https://share.streamlit.io)에 GitHub 계정으로 로그인합니다.
-3. **Create app** → 저장소, 브랜치, 메인 파일(`subwayapp.py`)을 선택합니다.
-4. **Advanced settings → Secrets** 칸에 아래 내용을 입력합니다.
-   ```toml
-   seoulkey = "여기에_발급받은_인증키"
-   ```
-5. **Deploy** 버튼을 누르면 배포가 시작됩니다.
-
-> 💡 `packages.txt`에 `fonts-nanum`을 넣어 두면 배포 서버에 한글 폰트가 자동으로 설치됩니다.
-> 그래도 한글이 깨지면 앱 메뉴에서 **Reboot app**을 눌러 보세요.
-
----
-
 ## 📖 사용 방법
 
 1. 왼쪽 사이드바의 **📅 날짜 선택** 달력에서 날짜를 고릅니다.
@@ -120,15 +42,6 @@ streamlit run subwayapp.py
 ## ⚠️ 주의사항
 
 - 서울시 API는 보통 **3~4일 전 데이터까지만** 제공합니다. 너무 최근 날짜를 고르면 "데이터가 없습니다"라는 메시지가 나옵니다.
-- 한 번 불러온 날짜의 데이터는 캐시(`@st.cache_data`)에 저장되어, 같은 날짜를 다시 고르면 빠르게 표시됩니다.
-- API 한 번 호출로 최대 1,000행까지 가져옵니다.
-- 오른쪽 축(승하차 승객수)의 범위는 0 ~ 140,000명으로 고정되어 있습니다.
-- **인증키는 절대 GitHub에 올리지 마세요.** `.gitignore`에 아래 내용을 추가해 두면 안전합니다.
-  ```
-  .streamlit/secrets.toml
-  ```
-
----
 
 ## 📊 사용 데이터
 
